@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fauci's Diary vs. His Public Word — An Evidence-Grounded Audit</title>
+<meta name="description" content="What Anthony Fauci wrote privately in the July 2026 diary release, set beside what he said publicly, item by item, with a verdict on each.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F6F2;
+    --paper-2:#EBEDE7;
+    --ink:#1B2532;
+    --ink-2:#4B5563;
+    --rule:#C9CDC4;
+    --redpen:#B3261E;
+    --tension:#B3261E;
+    --evolving:#2C6E8A;
+    --selective:#8A6D1F;
+    --misattr:#6B4C9A;
+    --unresolved:#5F6B57;
+    --max:1080px;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+    --disp:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--ink);text-decoration-color:var(--rule);text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--ink)}
+  :focus-visible{outline:3px solid var(--evolving);outline-offset:3px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* header */
+  header{border-bottom:1px solid var(--rule)}
+  .top{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+  .hero{padding:56px 0 48px}
+  .hero h1{font-family:var(--disp);font-weight:800;font-size:clamp(38px,6.2vw,72px);line-height:.98;letter-spacing:-.02em;margin:0 0 22px;max-width:14ch}
+  .hero h1 em{font-style:normal;color:var(--redpen)}
+  .hero p.dek{font-size:clamp(18px,2.1vw,22px);max-width:62ch;margin:0 0 30px;color:var(--ink-2)}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);max-width:820px}
+  .facts div{background:var(--paper);padding:14px 16px}
+  .facts b{display:block;font-family:var(--disp);font-weight:600;font-size:22px;letter-spacing:-.01em}
+  .facts span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+
+  /* verdict summary */
+  .tldr{padding:44px 0;border-bottom:1px solid var(--rule)}
+  .tldr h2{font-family:var(--disp);font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink-2);margin:0 0 20px}
+  .tldr ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+  .tldr li{font-size:17px}
+  .tldr li strong{font-family:var(--disp);font-weight:600;display:block;font-size:20px;line-height:1.25;margin-bottom:8px;letter-spacing:-.01em}
+
+  /* key / legend */
+  .legend{padding:28px 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-family:var(--mono);font-size:12px;color:var(--ink-2);border-bottom:1px solid var(--rule)}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px;background:currentColor}
+  .legend .t{color:var(--tension)}.legend .e{color:var(--evolving)}.legend .s{color:var(--selective)}.legend .m{color:var(--misattr)}.legend .u{color:var(--unresolved)}
+
+  /* item ledger */
+  section.item{padding:56px 0;border-bottom:1px solid var(--rule)}
+  .item-head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-bottom:26px}
+  .item-head h2{font-family:var(--disp);font-weight:800;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;line-height:1.05;margin:0}
+  .item-head .topic{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);display:block;margin-bottom:8px}
+  .verdict{font-family:var(--disp);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border:2px solid currentColor;transform:rotate(-2deg);white-space:nowrap;background:var(--paper)}
+  .verdict.t{color:var(--tension)}.verdict.e{color:var(--evolving)}.verdict.s{color:var(--selective)}.verdict.m{color:var(--misattr)}.verdict.u{color:var(--unresolved)}
+
+  .ledger{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:26px}
+  .ledger > div{background:var(--paper);padding:22px 24px}
+  .ledger h3{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ink-2);margin:0 0 14px}
+  .ledger .private h3{color:var(--redpen)}
+  .ledger .private{background:#FBF9F4}
+  blockquote{margin:0 0 14px;padding:0 0 0 16px;border-left:3px solid var(--redpen);font-size:16.5px;line-height:1.55}
+  .public blockquote{border-left-color:var(--ink)}
+  cite{display:block;font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);margin-top:6px}
+  cite a{color:inherit;text-decoration-color:var(--rule)}
+  cite a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+  .src{font-family:var(--mono);font-size:12px;white-space:nowrap}
+  .assess{max-width:72ch}
+  .assess p{margin:0 0 14px}
+  .assess p:last-child{margin-bottom:0}
+  .assess strong{font-family:var(--disp);font-weight:600}
+  .callout{background:var(--paper-2);border-left:4px solid var(--misattr);padding:14px 18px;margin:0 0 22px;font-size:16.5px}
+  .callout b{font-family:var(--disp);font-weight:600}
+
+  /* prose sections */
+  section.prose{padding:56px 0;border-bottom:1px solid var(--rule)}
+  section.prose h2{font-family:var(--disp);font-weight:800;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;line-height:1.05;margin:0 0 20px}
+  section.prose p{max-width:72ch;margin:0 0 16px}
+  section.prose ul{max-width:72ch;padding-left:20px}
+  section.prose li{margin-bottom:10px}
+  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:22px 0}
+  .tiers div{background:var(--paper);padding:20px 22px}
+  .tiers b{display:block;font-family:var(--disp);font-weight:600;font-size:18px;margin-bottom:8px}
+  .tiers p{font-size:16px;margin:0}
+
+  footer{padding:36px 0 60px;font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+  footer ul{list-style:none;padding:0;margin:14px 0 0;columns:2;column-gap:32px}
+  footer li{margin-bottom:8px;break-inside:avoid}
+  footer a{color:var(--ink-2)}
+
+  @media (max-width:760px){
+    body{font-size:17px}
+    .ledger{grid-template-columns:1fr}
+    .item-head{grid-template-columns:1fr;align-items:start}
+    .verdict{justify-self:start;transform:rotate(-1.5deg)}
+    footer ul{columns:1}
+    .hero{padding:40px 0 36px}
+  }
+  @media print{
+    body{background:#fff}
+    .verdict{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <span>Evidence audit · Compiled Aug 2026</span>
+      <span>Primary sources cited by date &amp; page</span>
+    </div>
+    <div class="hero">
+      <h1>What Fauci <em>wrote</em>. What Fauci <em>said</em>. Item by item.</h1>
+      <p class="dek">In July 2026 the Senate Homeland Security &amp; Governmental Affairs Committee, under Chairman Rand Paul, <a href="https://www.paul.senate.gov/wp-content/uploads/2026/07/2026.07.24_Tonys-Diary-Package.pdf">released Anthony Fauci's personal diary</a> (full searchable text at <a href="https://www.faucisdiary.com/">faucisdiary.com</a>). This page sets the disputed private entries next to his dated public statements and gives each pairing a plain verdict — documented contradiction, evolving view, selective quotation, misattribution, or unresolved.</p>
+      <div class="facts" aria-label="Release at a glance">
+        <div><b>1,847</b><span>Pages released</span></div>
+        <div><b>1,889</b><span>Dated entries</span></div>
+        <div><b>~644k</b><span>Words</span></div>
+        <div><b>111</b><span><a href="https://www.c-span.org/program/senate-committee/dr-anthony-fauci-testifies-on-origins-of-covid-19-pandemic/683492">Fifth Amendment invocations, July 29 hearing</a></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="tldr">
+  <div class="wrap">
+    <h2>The short version</h2>
+    <ol>
+      <li><strong>One real tension.</strong> March 2020 entries record Fauci "convincing" NYC's mayor to close schools and telling him to close bars and restaurants. In July 2022 he <a href="https://thehill.com/video/fauci-gives-exclusive-interview-with-rising-robby-soave-batya-ungar-sargon/7860401">said</a>, "I didn't recommend locking anything down." That is the strongest documented gap between the private record and the public framing.</li>
+      <li><strong>No fabrication confession.</strong> Nowhere in the released material does Fauci describe inventing a scientific fact to mislead. The origins and mask entries show a scientist updating as evidence changed — and on origins he said the same thing publicly within weeks.</li>
+      <li><strong>Several viral "gotchas" are wrong.</strong> The most-shared one — "masks are not really effective" — is from a <a href="https://www.bbc.com/news/world-us-canada-57336280">February 2020 email to Sylvia Burwell</a>, not the diary. Others rest on stopping a quote one sentence early.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="legend" aria-label="Verdict key">
+    <span class="t">Documented tension</span>
+    <span class="e">Evolving view</span>
+    <span class="s">Selective quotation</span>
+    <span class="m">Misattribution</span>
+    <span class="u">Unresolved</span>
+  </div>
+</div>
+
+<!-- 1. ORIGINS -->
+<section class="item" id="origins">
+  <div class="wrap">
+    <div class="item-head">
+      <div><span class="topic">Topic 1 · COVID-19 origins</span><h2>"The market was not the source, it was the amplifier"</h2></div>
+      <span class="verdict s">Selective quotation</span>
+    </div>
+    <div class="ledger">
+      <div class="private">
+        <h3>What he wrote</h3>
+        <blockquote>"It now appears using epi data and genomic data that the first infection was in early December and was not connected to the market… Now we know the market was not the source, it was the amplifier. Having said that, somewhere the virus jumped from animals to humans."<cite><a href="https://www.faucisdiary.com/diary/2020-01-26">Diary, Jan 26 2020</a> · <a href="https://www.paul.senate.gov/wp-content/uploads/2026/07/2026.07.24_Tonys-Diary-Package.pdf">Tony's Diary Package pp. 8–9</a></cite></blockquote>
+        <blockquote>"There was not total agreement about the likelihood of deliberate insertion." Two scientists on the call were convinced of natural origin; the rest felt deliberate insertion was possible.<cite><a href="https://www.faucisdiary.com/diary/2020-02-01">Diary, Feb 1 2020</a> · conference call with ~11–12 scientists · <a href="https://www.npr.org/2026/07/27/nx-s1-5909531/rand-paul-anthony-fauci-coronavirus-diary-lab-leak-origin">NPR</a></cite></blockquote>
+        <blockquote>"I had always said that the very highly likelihood is that the virus originated naturally from an animal reservoir… I have been saying that no one is 100% certain of the origin including me and so I am calling for a thorough investigation."<cite><a href="https://www.faucisdiary.com/diary/2021-05-26">Diary, May 26 2021</a> · via <a href="https://www.cbsnews.com/news/anthony-fauci-rand-paul-diary-release/">CBS News</a></cite></blockquote>
+      </div>
+      <div class="public">
+        <h3>What he said</h3>
+        <blockquote>"Almost certainly, somewhere, somehow a bat infected an intermediate host who infected a human. What epidemiologists feel is that the market was an amplifier of something that was already going on." Accidental release "extremely unlikely" but couldn't be absolutely ruled out.<cite><a href="https://www.usatoday.com/story/opinion/2020/02/17/new-coronavirus-what-dont-we-know-dr-anthony-fauci-q-a-opinion/4790996002/">USA Today interview, Feb 17 2020</a></cite></blockquote>
+        <blockquote>Mutations "consistent with a jump of a species from an animal to a human."<cite><a href="https://youtu.be/brbArpX8t6I?t=5932">White House briefing, Apr 17 2020</a></cite></blockquote>
+        <blockquote>Evidence "very, very strongly" leaning toward the virus not being engineered.<cite><a href="https://www.nationalgeographic.com/science/article/anthony-fauci-no-scientific-evidence-the-coronavirus-was-made-in-a-chinese-lab-cvd">National Geographic, May 5 2020</a></cite></blockquote>
+        <blockquote>"It likely was the emergence from an animal reservoir… but it could have been something else. And we need to find that out."<cite><a href="https://politifact.com/article/2021/may/14/transcript-what-dr-fauci-told-politifact/">PolitiFact interview, May 14 2021</a></cite></blockquote>
+      </div>
+    </div>
+    <div class="assess">
+      <p><strong>Critics' case.</strong> Paul <a href="https://www.foxnews.com/politics/read-diaries-documents-unveil-faucis-thoughts-lab-leak-debate-mask-doubts-testing-failures">presented the "amplifier" line</a> as proof Fauci privately knew the virus lacked a natural origin, and framed the Feb 1 call as "only 2 concluded it was natural… never a 50/50 room."</p>
+      <p><strong>Rebuttal.</strong> The very next sentence affirms a zoonotic jump. The Jan 24 2020 <em>Lancet</em> paper had already reported 14 of 41 early patients had no market link, and Fauci said "amplifier" out loud in USA Today three weeks later. <a href="https://www.factcheck.org/2026/07/paul-distorts-faucis-diary-entry-about-covid-19-and-wet-market/">FactCheck.org found</a> no substantial difference between the diary and his public statements in Jan–Mar 2020. On the Feb 1 call, thinking insertion "possible" enough to investigate is not concluding it was likely; the same scientists reversed after analysis and published "Proximal Origin." Fauci's June 2021 entry describes the room as roughly half and half (<a href="https://politifact.com/article/2026/aug/03/fauci-diary-lab-leak-masks-school-closures/">PolitiFact</a>).</p>
+      <p><strong>Bottom line.</strong> Private and public tracked together: natural origin most likely, keep investigating. Fair to note the diary shows him growing <em>more</em> dismissive of lab-leak internally over 2021 (a July 2021 entry calls the FBI's assessment reasoning that "do[es] not make any sense" — <a href="https://www.npr.org/2026/07/29/nx-s1-5910542/fauci-rand-paul-diary-coronavirus-origin-lab-leak-hearing">NPR</a>) even as he publicly called for investigation. That is a difference in tone, not a documented lie.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. MASKS -->
+<section class="item" id="masks">
+  <div class="wrap">
+    <div class="item-head">
+      <div><span class="topic">Topic 2 · Masks</span><h2>The mask quote everyone shares isn't from the diary</h2></div>
+      <span class="verdict m">Misattribution</span>
+    </div>
+    <div class="callout"><b>Correction worth spreading:</b> "Masks are not really effective in preventing infection of the public" (dated Feb 28 2020 in a viral graphic) is a paraphrase of a <b>February 2020 email to former HHS Secretary Sylvia Burwell</b>, released in 2021 (<a href="https://www.bbc.com/news/world-us-canada-57336280">BBC</a>, <a href="https://www.buzzfeednews.com/article/nataliebettendorf/fauci-emails-covid-response">BuzzFeed News</a>). It does not appear in the diary — see <a href="https://politifact.com/article/2026/aug/03/fauci-diary-lab-leak-masks-school-closures/">PolitiFact's check</a>.</div>
+    <div class="ledger">
+      <div class="private">
+        <h3>What he wrote</h3>
+        <blockquote>"We probably were too strong in saying masks do not work."<cite><a href="https://www.faucisdiary.com/diary/2020-03-31">Diary, Mar 31 2020</a></cite></blockquote>
+        <blockquote>Notes a study showing "a cloth mask over a surgical mask actually gives a more complete fit and keeps out aerosols."<cite><a href="https://www.faucisdiary.com/diary/2021-02-11">Diary, Feb 11 2021</a></cite></blockquote>
+        <blockquote>"The typical mask you buy in the drug store is not really effective in keeping out virus, which is small enough to pass through the material."<cite><a href="https://www.buzzfeednews.com/article/nataliebettendorf/fauci-emails-covid-response">Email to Sylvia Burwell, Feb 2020</a> — not the diary</cite></blockquote>
+      </div>
+      <div class="public">
+        <h3>What he said</h3>
+        <blockquote>"It's more efficient to prevent transmitting to others than it is to prevent transmission to yourself" — while cautioning against hoarding medical masks needed by health workers.<cite><a href="https://www.pbs.org/newshour/show/what-dr-fauci-wants-you-to-know-about-face-masks-and-staying-home-as-virus-spreads">PBS NewsHour, Apr 3 2020</a> (day of CDC recommendation)</cite></blockquote>
+        <blockquote>Publicly promoted double-masking in early 2021.<cite>Various interviews, Jan–Feb 2021</cite></blockquote>
+      </div>
+    </div>
+    <div class="assess">
+      <p><strong>Bottom line.</strong> The diary records the well-known early-2020 mask reversal as an admitted error, not a hidden belief. <a href="https://politifact.com/article/2026/aug/03/fauci-diary-lab-leak-masks-school-closures/">PolitiFact found</a> no entry showing he privately thought cloth masks were useless. The legitimate criticism — that early "don't wear masks" messaging was shaped by PPE-shortage concerns he didn't fully disclose at the time (which he later conceded) — is about candor, not about lying about the underlying science.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SCHOOLS -->
+<section class="item" id="schools">
+  <div class="wrap">
+    <div class="item-head">
+      <div><span class="topic">Topic 3 · School closures &amp; lockdowns</span><h2>"I didn't recommend locking anything down"</h2></div>
+      <span class="verdict t">Documented tension</span>
+    </div>
+    <div class="ledger">
+      <div class="private">
+        <h3>What he wrote</h3>
+        <blockquote>Cuomo called for advice on closing schools in a high-case Westchester area — "I tell him yes"; on subways, "I tell him not yet, but let us stay tuned."<cite><a href="https://www.faucisdiary.com/diary/2020-03-09">Diary, Mar 9 2020</a></cite></blockquote>
+        <blockquote>"I spoke with Bill de Blasio (Mayor – NYC) and convinced him based on what I was saying publicly and my conversation tonight to close the NYC schools… I went on to tell him he should close the bars and restaurants in NYC. He said that he would base this on my recommendation." Same entry: Newsom's chief of staff said the governor "has decided to close the schools in California as well as the bars and restaurants" based on Fauci's TV appearances.<cite><a href="https://www.faucisdiary.com/diary/2020-03-15">Diary, Mar 15 2020</a> ("BIG DAY!") · via <a href="https://thehill.com/policy/healthcare/5994836-fauci-diary-entries-covid/">The Hill</a></cite></blockquote>
+        <blockquote>Guidelines "that reflected my pushing for a more aggressive mitigation 15 day strategy," including "close schools where there is community spread."<cite><a href="https://www.faucisdiary.com/diary/2020-03-16">Diary, Mar 16 2020</a> · cf. <a href="https://stacks.cdc.gov/view/cdc/86082">"15 Days to Slow the Spread"</a></cite></blockquote>
+        <blockquote>"I have been saying consistent that we should have as a default position our attempt/intention to open schools… HOWEVER, the primary consideration must be the health, safety and welfare of the children and the teachers… one size does not fit all."<cite><a href="https://www.faucisdiary.com/diary/2020-08-09">Diary, Aug 9 2020</a></cite></blockquote>
+      </div>
+      <div class="public">
+        <h3>What he said</h3>
+        <blockquote>Default position should be to open schools "as best as we possibly can."<cite><a href="https://www.govinfo.gov/content/pkg/CHRG-116hhrg41909/html/CHRG-116hhrg41909.htm">House testimony, Jul 31 2020</a></cite></blockquote>
+        <blockquote>"First of all, I didn't recommend locking anything down." Recommendations came from the CDC.<cite><a href="https://thehill.com/video/fauci-gives-exclusive-interview-with-rising-robby-soave-batya-ungar-sargon/7860401">The Hill interview, Jul 2022</a></cite></blockquote>
+        <blockquote>He "must have said [open schools] 500 times on TV."<cite>Statement to House investigators, Jan 2024</cite></blockquote>
+      </div>
+    </div>
+    <div class="assess">
+      <p><strong>Critics' case.</strong> Sen. Ashley Moody put the March 15 entry beside the July 2022 denial at the <a href="https://www.c-span.org/program/senate-committee/dr-anthony-fauci-testifies-on-origins-of-covid-19-pandemic/683492">July 29 hearing</a>. The diary shows Fauci claiming direct, decisive influence over closure decisions in the two largest school systems in the country.</p>
+      <p><strong>Rebuttal.</strong> Legal authority to close schools sat with governors, mayors, and the CDC — not NIAID. Over the full arc, his substantive stance leaned toward safe reopening: the Aug 9 2020 entry matches his July 31 2020 testimony, and May 2020 entries complain that others distorted him as opposing reopening (<a href="https://politifact.com/article/2026/aug/03/fauci-diary-lab-leak-masks-school-closures/">PolitiFact</a>).</p>
+      <p><strong>Bottom line.</strong> This is the one place the private record and the later public framing genuinely diverge. Fauci understated his real-time advisory influence over the March 2020 shutdowns. His broader "reopen where possible" legacy claim is defensible; the flat "I didn't recommend" is not.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. GAIN OF FUNCTION -->
+<section class="item" id="gof">
+  <div class="wrap">
+    <div class="item-head">
+      <div><span class="topic">Topic 4 · Gain-of-function &amp; EcoHealth / Wuhan funding</span><h2>The live legal question — and the diary adds little to it</h2></div>
+      <span class="verdict u">Unresolved</span>
+    </div>
+    <div class="ledger">
+      <div class="private">
+        <h3>What he wrote</h3>
+        <blockquote>June 2021 CIA-briefing entry: called the briefers "amateurs" and, when pressed on undisclosed Wuhan pangolin-coronavirus work, wrote the questioning "almost made me believe she was grilling me prompting me to say somewhat tongue in cheek whether I should have a lawyer with me."<cite>Diary, Jun 2021 · <a href="https://www.faucisdiary.com/">faucisdiary.com</a></cite></blockquote>
+        <blockquote>Private defensiveness about the EcoHealth grant and disparagement of Paul; no entry admitting NIH funded prohibited gain-of-function work.<cite>Diary, 2021 (various)</cite></blockquote>
+      </div>
+      <div class="public">
+        <h3>What he said</h3>
+        <blockquote>"The NIH has not ever and does not now fund gain-of-function research in the Wuhan Institute of Virology."<cite>Senate testimony to Sen. Paul, May 11 2021 · <a href="https://www.factcheck.org/2021/05/the-wuhan-lab-and-the-gain-of-function-disagreement/">FactCheck.org background</a></cite></blockquote>
+        <blockquote>Paul's claim "preposterous"; the studied bat viruses were "molecularly impossible" to have become SARS-CoV-2.<cite>Senate testimony, Jul 2021 and after · <a href="https://fortune.com/2026/07/29/fauci-molecularly-impossible-rand-paul-hearing/">Fortune</a></cite></blockquote>
+      </div>
+    </div>
+    <div class="assess">
+      <p><strong>Bottom line.</strong> Paul's perjury theory predates the diary and turns on the <em>definition</em> of gain-of-function under the P3CO framework. Critics (Richard Ebright; the Oct 2021 NIH letter acknowledging EcoHealth mice experiments) say NIH redefined terms to avoid contradicting Fauci. Fact-checkers treat it as a genuine regulatory-semantic dispute. The diary neither proves nor disproves perjury; it supplies motive-adjacent color and nothing more.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. HERD IMMUNITY -->
+<section class="item" id="herd">
+  <div class="wrap">
+    <div class="item-head">
+      <div><span class="topic">Topic 5 · Vaccines &amp; herd immunity</span><h2>The clearest "shading" was admitted in public, not hidden in a diary</h2></div>
+      <span class="verdict e">Evolving view</span>
+    </div>
+    <div class="ledger">
+      <div class="private">
+        <h3>What he wrote</h3>
+        <blockquote>The released diary does not appear to add a materially stronger vaccine or booster contradiction beyond what he said on the record.<cite>Diary, 2020–2021</cite></blockquote>
+      </div>
+      <div class="public">
+        <h3>What he said</h3>
+        <blockquote>He had "slowly but deliberately been moving the goalposts" on herd-immunity thresholds: "When polls said only about half of all Americans would take a vaccine, I was saying herd immunity would take 70 to 75 percent… when newer surveys said 60 percent or more would take it, I thought, 'I can nudge this up a bit,' so I went to 80, 85." Later called the figures "guestimates."<cite><a href="https://www.nytimes.com/2020/12/24/health/herd-immunity-covid-coronavirus.html">New York Times, Dec 24 2020</a></cite></blockquote>
+      </div>
+    </div>
+    <div class="assess">
+      <p><strong>Bottom line.</strong> This is a documented, self-admitted case of calibrating a public number to perceived public readiness — a real transparency problem. But it was said openly, concerned an inherently uncertain estimate, and is not a private-vs-public contradiction. It is the closest thing on the record to "shading," and it is not in the diary.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. TESTING / CANDOR -->
+<section class="item" id="candor">
+  <div class="wrap">
+    <div class="item-head">
+      <div><span class="topic">Topic 6 · Testing, agencies, and private candor</span><h2>Blunt in the diary, diplomatic on camera</h2></div>
+      <span class="verdict e">Evolving view</span>
+    </div>
+    <div class="ledger">
+      <div class="private">
+        <h3>What he wrote</h3>
+        <blockquote>Sharp private characterizations of officials — Peter Navarro an "amazing a—hole!!!", Ron DeSantis "a total jerk" and "a complete disgrace" — and frustration with testing and supply failures.<cite>Diary, 2020 (various) · <a href="https://www.washingtonpost.com/health/2026/07/27/faucis-diary-released-revealing-his-thoughts-fame-rambling-trump/">Washington Post</a></cite></blockquote>
+      </div>
+      <div class="public">
+        <h3>What he said</h3>
+        <blockquote>The testing system "is not geared to what we need right now… It is a failing."<cite>House testimony, Mar 12 2020</cite></blockquote>
+        <blockquote>Testing delay a "technical glitch," "nobody's fault… certainly not the president's fault."<cite>Hugh Hewitt interview, Mar 2020</cite></blockquote>
+      </div>
+    </div>
+    <div class="assess">
+      <p><strong>Bottom line.</strong> He criticized testing publicly and in real time; where he softened toward institutions on air, that is a difference in tone that any senior official's diary would show. Private grumbling about competence is not fabrication.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. INTENT / FAME -->
+<section class="prose" id="intent">
+  <div class="wrap">
+    <h2>Fame, motive, and the question of intent</h2>
+    <p>The most-quoted non-scientific material is Fauci tracking his own celebrity. On <a href="https://www.faucisdiary.com/diary/2020-05-21">May 21 2020</a> he wrote (misspellings original; via <a href="https://thehill.com/homenews/5992015-fauci-diary-entries-released/">The Hill</a>): "Big front page article abut me appeared in the Washington Post. Very flattering. The situation with my national and international fame is explosive and really unimaginable. It is not hyoperbole to say that today I am the most famous and talked about person in the country and one of the most recognizable peson in the world." He catalogued Fauci socks, bobbleheads, murals, Brad Pitt's SNL portrayal, and celebrity contacts. The diary ends in December 2022: "It is clear… that the far, extreme right and Qanon literally hate me."</p>
+    <p>Critics use this as a character argument — vanity as motive to protect his reputation on origins and funding. That is an inference about motive. It is not evidence of fabrication.</p>
+    <p>The diary contains no entry in which Fauci describes deliberately fabricating a scientific fact to mislead the public, Congress, or officials. The strongest self-aware "calibration" statements on the record are the public herd-immunity admission and the private "too strong in saying masks do not work" concession — both reversals or estimates, not invented data. Reporting across <a href="https://www.npr.org/2026/07/27/nx-s1-5909531/rand-paul-anthony-fauci-coronavirus-diary-lab-leak-origin">NPR</a>, <a href="https://apnews.com/article/fauci-diaries-covid-origins-rand-paul-6b25da9f75a0becbaf2886ab22643e67">AP</a>, <a href="https://www.cbsnews.com/news/anthony-fauci-rand-paul-diary-release/">CBS</a>, <a href="https://abcnews.com/Politics/4-takeaways-faucis-journals-ahead-senate-testimony/story?id=135171269">ABC</a>, and the fact-checkers converges on the same reading: early uncertainty, deliberation, ego, and defensiveness, but no smoking gun.</p>
+  </div>
+</section>
+
+<section class="prose" id="hearing">
+  <div class="wrap">
+    <h2>The hearing, the pardon, and the Fifth</h2>
+    <p>Fauci was subpoenaed and appeared before HSGAC on July 29 2026. After a brief opening statement calling Paul's pursuit an "unhinged obsession," he <a href="https://www.aljazeera.com/news/2026/7/30/why-did-anthony-fauci-invoke-the-fifth-amendment-senate-hearing-explained">invoked the Fifth Amendment 111 times</a> over three hours (<a href="https://www.c-span.org/program/senate-committee/dr-anthony-fauci-testifies-on-origins-of-covid-19-pandemic/683492">C-SPAN video</a>). Paul had Fauci's attorney David Schertler removed from the room and announced a committee vote to hold Fauci in contempt.</p>
+    <p>President Biden granted Fauci a <a href="https://www.cnn.com/2026/07/29/politics/fauci-senate-fifth-amendment">broad preemptive pardon</a> on January 19 2025 covering conduct from January 1 2014 through that date related to his NIAID and task-force service. It does not cover statements made afterward — which is why, on counsel's advice, he declined to testify rather than risk a perjury charge on new statements. Legal experts split (<a href="https://www.foxnews.com/politics/can-fauci-hide-behind-fifth-game-changing-biden-pardon-may-not-provide-complete-cover-experts-say">Fox News</a>, <a href="https://politifact.com/article/2026/jul/29/anthony-fauci-rand-paul-senate-covid-fifth-amendment/">PolitiFact</a>): some argue that because prior testimony is pardoned he cannot fear federal self-incrimination for it; others note exposure to state charges or non-covered conduct.</p>
+    <p>Fauci's spokesperson circulated a point-by-point rebuttal of Paul's claims, and his legal team's letter (<a href="https://www.npr.org/2026/07/29/nx-s1-5910542/fauci-rand-paul-diary-coronavirus-origin-lab-leak-hearing">reviewed by NPR</a>) accused Paul of a "years-long public crusade" and of "single-mindedly fixating on seeing Dr. Fauci prosecuted for imaginary crimes." HHS Secretary Robert F. Kennedy Jr. <a href="https://www.cnn.com/2026/07/28/politics/anthony-fauci-diary-rand-paul">said</a> the diary was assembled from "11 separate servers." Paul posted the documents, briefly withdrew them, and <a href="https://www.npr.org/2026/07/27/nx-s1-5909531/rand-paul-anthony-fauci-coronavirus-diary-lab-leak-origin">reposted them with redactions</a>.</p>
+  </div>
+</section>
+
+<section class="prose" id="reading">
+  <div class="wrap">
+    <h2>How to read the release honestly</h2>
+    <div class="tiers">
+      <div><b>Tier 1 — scrutinize</b><p>The March 2020 closure entries against "I didn't recommend locking anything down." One documented tension worth serious follow-up.</p></div>
+      <div><b>Tier 2 — context</b><p>Origins "amplifier," the Feb 1 call, masks. Evolving views and reversals that fact-checkers judged non-contradictions or normal scientific updating.</p></div>
+      <div><b>Tier 3 — correct</b><p>The Burwell email presented as a diary line; the "2 of 12" framing of the Feb 1 call. Misattributions and selective quotes that should be actively corrected, not amplified.</p></div>
+    </div>
+    <p>If you cite the diary, quote the full entry with the page number and pair it with the contemporaneous public statement. The January 26 2020 entry only "contradicts" if you stop reading before "somewhere the virus jumped from animals to humans."</p>
+    <p>Keep transparency criticism separate from fabrication claims. The herd-immunity goalpost admission and the undisclosed PPE rationale for early mask messaging are fair critiques of candor. Neither is diary-proven fabrication of a scientific fact.</p>
+    <p><strong style="font-family:var(--disp)">What would change this assessment:</strong> a diary or email in which Fauci states a claim he privately believed false with intent to mislead; primary documentation that NIAID-funded Wuhan work met the regulatory gain-of-function definition he denied under oath; or sworn testimony resolving the school-closure influence question. Absent these, the charge of fabrication with intent to mislead is not established by the diary.</p>
+  </div>
+</section>
+
+<section class="prose" id="caveats">
+  <div class="wrap">
+    <h2>Caveats</h2>
+    <ul>
+      <li><strong>Provenance.</strong> The material was assembled and curated by a political adversary's committee. Nothing suggests the text was altered, and faucisdiary.com reproduces it verbatim with page cites, but the framing is adversarial and named email attachments were not included.</li>
+      <li><strong>Page verification.</strong> Some entries (e.g., Jan 26 2020, pp. 8–9) were checked directly against the released PDF. Several 2021 entries are quoted from CBS, PolitiFact, and FactCheck.org where the exact page was not independently re-confirmed.</li>
+      <li><strong>Intent.</strong> A diary shows what someone wrote, not always what they believed or meant. Defensiveness and ego are not proof of deceptive intent.</li>
+      <li><strong>Fact-checkers are contested too.</strong> <a href="https://www.factcheck.org/2026/07/paul-distorts-faucis-diary-entry-about-covid-19-and-wet-market/">FactCheck.org</a> and <a href="https://politifact.com/article/2026/aug/03/fauci-diary-lab-leak-masks-school-closures/">PolitiFact</a> conclude Paul distorted the entries; critics say those outlets are sympathetic to Fauci. This page weights primary diary text and dated public statements over either side's characterization.</li>
+      <li><strong>The science moved.</strong> Post-2021 peer-reviewed work strengthened the market-origin case; the U.S. intelligence community remains split (FBI, DOE, CIA lean lab-origin at varying confidence; others favor natural spillover or are undecided). Early-2020 uncertainty reads as uncertainty, not concealment.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Sources</div>
+    <ul>
+      <li><a href="https://www.faucisdiary.com/">faucisdiary.com — full released text, searchable, page-cited</a></li>
+      <li><a href="https://www.paul.senate.gov/wp-content/uploads/2026/07/2026.07.24_Tonys-Diary-Package.pdf">Sen. Paul, "Tony's Diary Package" (PDF, Jul 2026)</a></li>
+      <li><a href="https://www.factcheck.org/2026/07/paul-distorts-faucis-diary-entry-about-covid-19-and-wet-market/">FactCheck.org, Jul 2026 — the "amplifier" entry</a></li>
+      <li><a href="https://politifact.com/article/2026/aug/03/fauci-diary-lab-leak-masks-school-closures/">PolitiFact, Aug 3 2026 — origins, schools, masks</a></li>
+      <li><a href="https://www.cbsnews.com/news/anthony-fauci-rand-paul-diary-release/">CBS News — diary release and May 26 2021 entry</a></li>
+      <li><a href="https://thehill.com/policy/healthcare/5994836-fauci-diary-entries-covid/">The Hill — five takeaways incl. Mar 15 2020 entry</a></li>
+      <li><a href="https://www.npr.org/2026/07/29/nx-s1-5910542/fauci-rand-paul-diary-coronavirus-origin-lab-leak-hearing">NPR — hearing, Fifth Amendment, legal team letter</a></li>
+      <li><a href="https://abcnews.com/Politics/4-takeaways-faucis-journals-ahead-senate-testimony/story?id=135171269">ABC News — takeaways ahead of testimony</a></li>
+      <li><a href="https://www.cnn.com/2026/07/29/politics/fauci-senate-fifth-amendment">CNN — pardon scope and the Fifth</a></li>
+      <li><a href="https://www.usatoday.com/story/opinion/2020/02/17/new-coronavirus-what-dont-we-know-dr-anthony-fauci-q-a-opinion/4790996002/">USA Today, Feb 17 2020 interview</a></li>
+      <li><a href="https://www.nationalgeographic.com/science/article/anthony-fauci-no-scientific-evidence-the-coronavirus-was-made-in-a-chinese-lab-cvd">National Geographic, May 5 2020</a></li>
+      <li><a href="https://www.govinfo.gov/content/pkg/CHRG-116hhrg41909/html/CHRG-116hhrg41909.htm">House testimony, Jul 31 2020</a></li>
+    </ul>
+    <p style="margin-top:22px">Compiled from primary documents and contemporaneous reporting. Corrections welcome — quote the entry date and page.</p>
+  </div>
+</footer>
+
+</body>
+</html>
